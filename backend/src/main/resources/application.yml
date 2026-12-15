@@ -1,0 +1,31 @@
+spring:
+  application:
+    name: FootballGuesser
+  config:
+    # Local dev: read the repo-root .env (gitignored) as a properties file, so bootRun and
+    # IntelliJ use the same credentials as docker compose. "optional:" = fine if missing
+    # (CI and production set real environment variables instead).
+    import: optional:file:../.env[.properties]
+  datasource:
+    # ${NAME:default} = environment variable / property, with a fallback for local dev.
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:footballguesser}}
+    username: ${POSTGRES_USER:footballguesser}
+    password: ${POSTGRES_PASSWORD:}
+  jpa:
+    # Flyway owns the schema; Hibernate only checks that entities match it.
+    hibernate:
+      ddl-auto: validate
+    # Don't keep a DB connection open while the HTTP response is rendered.
+    open-in-view: false
+  flyway:
+    locations: classpath:db/migration
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      # Details (DB, disk) only for signed-in users; anonymous callers see just UP/DOWN.
+      show-details: when-authorized

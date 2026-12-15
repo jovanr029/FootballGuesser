@@ -1,0 +1,17 @@
+# Normalise every text file to LF in the repo and in the working tree.
+* text=auto eol=lf
+
+# Windows scripts must keep CRLF or cmd.exe misreads them.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binaries: never touch.
+*.jar binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.gif binary
+*.ico binary
+*.webp binary
+*.woff binary
+*.woff2 binary
